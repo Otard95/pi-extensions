@@ -19,7 +19,7 @@
         packages = {
           default = pkgs.stdenv.mkDerivation (finalAttrs: {
             pname = "pi-extensions";
-            version = "0.25.0";
+            version = "0.26.0";
 
             src = self;
 
@@ -27,7 +27,7 @@
               inherit (finalAttrs) pname version src;
               pnpm = pkgs.pnpm;
               fetcherVersion = 3;
-              hash = "sha256-zIpg78f3eBWOK/h6kJJHWYXJRaxx/+o0gWyS9YjFNCw=";
+              hash = "sha256-TAnDlGQCpxyO6ux/OcSsUE8ow7fwIRCGK0jV179RCX0=";
             };
 
             nativeBuildInputs = [
