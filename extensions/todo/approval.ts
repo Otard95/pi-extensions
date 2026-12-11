@@ -163,7 +163,7 @@ export class ApprovalDialog implements Component {
 		return `${taskText} · ${transition}`;
 	}
 
-	render(width: number): string[] {
+	render(width: number): readonly string[] {
 		if (width < 4)
 			return width > 0 ? [truncateToWidth(this.prompt.title, width)] : [];
 		const th = this.theme;

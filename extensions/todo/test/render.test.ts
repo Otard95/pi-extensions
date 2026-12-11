@@ -7,7 +7,7 @@ const theme = {
 	bg: vi.fn((_color: string, text: string) => text),
 };
 
-function contentLines(name: string, lines: string[]): string[] {
+function contentLines(name: string, lines: readonly string[]): string[] {
 	const content =
 		name === "todo_start" || name === "todo_add"
 			? lines.slice(1, -1).map((line) => line.slice(1))

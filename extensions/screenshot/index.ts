@@ -16,7 +16,6 @@
  */
 
 import { readFile, unlink } from "node:fs/promises";
-import { Type } from "@earendil-works/pi-ai";
 import {
 	type AgentToolResult,
 	type ExtensionAPI,
@@ -24,6 +23,7 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import { Text } from "@earendil-works/pi-tui";
 import { type Static, Type as T } from "@sinclair/typebox";
+import { Type } from "typebox";
 import { loadSettings } from "../../utils/settings.js";
 import { grimCapture } from "./capture/grim.js";
 import { grimblastCapture } from "./capture/grimblast.js";
