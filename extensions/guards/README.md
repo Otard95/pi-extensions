@@ -18,6 +18,14 @@ Add a TypeSafe token to the Pi settings file. The token can use a `pass:` refere
 
 The TypeSafe SDK uses `TYPESAFE_API_KEY` when `token` is not set.
 
+## Bash line limit
+
+The extension blocks bash commands with more than 10 lines before any TypeSafe request.
+Blank lines and a final newline count toward the limit. The limit does not need TypeSafe configuration.
+Use codemode instead of Python, Node.js, or other scripting runtimes to coordinate tools.
+Use read/edit/write for file changes. Reserve bash for shell commands.
+Commands with 10 lines or fewer still pass through the checks below.
+
 ## Checks
 
 The extension scans a bash command for listed commands. It sends one TypeSafe request when one or more checks apply. The request contains all applicable questions.

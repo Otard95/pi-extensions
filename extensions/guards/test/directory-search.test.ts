@@ -68,6 +68,46 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllEnvs());
 
+describe("bash line limit", () => {
+	it.each([
+		"\n",
+		"\r\n",
+		"\r",
+	])("blocks 11 lines before classification with separator %j", async (separator) => {
+		vi.stubEnv("TYPESAFE_API_KEY", "");
+		const command = Array(11).fill("echo hello").join(separator);
+		const { result } = await setup([]).call(command);
+		expect(result).toEqual({
+			block: true,
+			reason:
+				"Use codemode instead of Python, Node.js, or other scripting runtimes to coordinate tools. " +
+				"Use read/edit/write for file changes. Reserve bash for shell commands.",
+		});
+		expect(systemOne).not.toHaveBeenCalled();
+	});
+
+	it("allows 10 lines without triggers", async () => {
+		const { result } = await setup().call(
+			Array(10).fill("echo hello").join("\n"),
+		);
+		expect(result).toBeUndefined();
+		expect(systemOne).not.toHaveBeenCalled();
+	});
+
+	it("keeps classification for commands within the limit", async () => {
+		const { result } = await setup().call(
+			Array(10).fill("echo hello > output.txt").join("\n"),
+		);
+		expect(result).toBeUndefined();
+		expect(systemOne).toHaveBeenCalledTimes(1);
+	});
+
+	it("counts blank lines and the final newline", async () => {
+		const { result } = await setup().call(`echo hello${"\n".repeat(10)}`);
+		expect(result).toMatchObject({ block: true });
+	});
+});
+
 describe("Jev search timeout selection", () => {
 	it("does not classify or clamp commands without search triggers", async () => {
 		const { event } = await setup().call("pnpm test", 2400);

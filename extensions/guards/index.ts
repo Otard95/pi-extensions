@@ -493,6 +493,15 @@ async function checkTypeSafeGuards(
 	if (!isToolCallEventType("bash", event)) return;
 
 	const command: string = event.input.command || "";
+	const lineCount = command.split(/\r\n|\n|\r/).length;
+	if (lineCount > 10) {
+		return {
+			block: true,
+			reason:
+				"Use codemode instead of Python, Node.js, or other scripting runtimes to coordinate tools. " +
+				"Use read/edit/write for file changes. Reserve bash for shell commands.",
+		};
+	}
 	const triggers = scanTriggers(command, ctx.cwd);
 	if (triggers.length === 0) return; // No triggers, allow (common fast path)
 
